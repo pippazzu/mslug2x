@@ -41,7 +41,7 @@ The `.neo` checksums include the header, so yours may differ even if the ROM dat
 
 Average screen refreshes per game update (2.00 is full speed, 30 fps):
 
-| Scene | Original | Turbo | Patched | Metal Slug X |
+| Scene | Original | Turbo | 2X | Metal Slug X |
 |---|---|---|---|---|
 | Mission 1, 2 players | 3.27 | 3.01 | 2.01 | 2.11 |
 | Mission 2, 2 players | 2.18 | 2.08 | 2.02 | 2.03 |
@@ -53,7 +53,7 @@ Average screen refreshes per game update (2.00 is full speed, 30 fps):
 
 Metal Slug X has more and different enemies in the same stages, so that column is a reference, not an exact comparison.
 
-In Mission 6, Turbo still takes 4 refreshes or more for 31-46% of its updates, against 1-9% for the patch and 10-21% for Metal Slug X.
+In Mission 6, Turbo still takes 4 refreshes or more for 31-46% of its updates, against 1-9% for 2X and 10-21% for Metal Slug X.
 
 Some slowdown remains. Across 88 test scenes, 15% of updates still miss full speed, down from 58%. The bridge in the final mission is one of the worst spots.
 
