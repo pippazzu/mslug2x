@@ -8,7 +8,7 @@ Fully tested on MAME and MiSTer FPGA.
 
 ## How it differs from Metal Slug 2 Turbo
 
-[Metal Slug 2 Turbo](https://tcrf.net/Bugs:Metal_Slug_2_%28Neo_Geo%29), trap15's older hack (`mslug2t` in MAME), changes how the main loop waits for the screen. In the original, an update that finishes late still has to wait for the next refresh before the following one can start. Turbo skips that wait. It's a tiny change, 75 bytes including the "TURBO" text, and it makes the slowdown much milder, but each update takes the CPU as long as before.
+Metal Slug 2 Turbo, trap15's older hack (`mslug2t` in MAME), changes how the main loop waits for the screen. In the original, an update that finishes late still has to wait for the next refresh before the following one can start. Turbo skips that wait. It's a tiny change, 75 bytes including the "TURBO" text, and it makes the slowdown milder, but each update takes the CPU as long as before. It plays the same game as the original.
 
 This patch does the opposite. The wait stays as it was (Metal Slug X has it too), and the heavy routines themselves are rewritten to run faster, so far fewer updates are late in the first place.
 
@@ -41,17 +41,19 @@ The `.neo` checksums include the header, so yours may differ even if the ROM dat
 
 Average screen refreshes per game update (2.00 is full speed, 30 fps):
 
-| Scene | Original | Patched | Metal Slug X |
-|---|---|---|---|
-| Mission 1, 2 players | 3.27 | 2.01 | 2.11 |
-| Mission 2, 2 players | 2.18 | 2.02 | 2.03 |
-| Mission 3, 2 players | 3.20 | 2.14 | 2.31 |
-| Mission 3 train boss, 2 players | 3.18 | 2.26 | 2.15 |
-| Mission 4, 2 players | 3.32 | 2.31 | 2.40 |
-| Mission 5, 2 players | 3.40 | 2.37 | 2.41 |
-| Mission 6 rope bridge, 2 players | 3.95 | 2.60 | 2.77 |
+| Scene | Original | Turbo | Patched | Metal Slug X |
+|---|---|---|---|---|
+| Mission 1, 2 players | 3.27 | 3.01 | 2.01 | 2.11 |
+| Mission 2, 2 players | 2.18 | 2.08 | 2.02 | 2.03 |
+| Mission 3, 2 players | 3.20 | 2.76 | 2.14 | 2.31 |
+| Mission 3 train boss, 2 players | 3.18 | 2.77 | 2.26 | 2.15 |
+| Mission 4, 2 players | 3.32 | 2.89 | 2.31 | 2.40 |
+| Mission 5, 2 players | 3.40 | 2.85 | 2.37 | 2.41 |
+| Mission 6 rope bridge, 2 players | 3.95 | 3.47 | 2.60 | 2.77 |
 
 Metal Slug X has more and different enemies in the same stages, so that column is a reference, not an exact comparison.
+
+In Mission 6, Turbo still takes 4 refreshes or more for 31-46% of its updates, against 1-9% for the patch and 10-21% for Metal Slug X.
 
 Some slowdown remains. Across 88 test scenes, 15% of updates still miss full speed, down from 58%. The bridge in the final mission is one of the worst spots.
 
